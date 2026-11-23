@@ -39,7 +39,7 @@
       <div>
         <div class="eyebrow">Equipe <%= gestor.nome %></div>
         <h1>Leads por corretor</h1>
-        <p>Quantas pessoas clicaram em “entrar em contato” e caíram no WhatsApp de cada corretor da equipe, somando todos os empreendimentos.</p>
+        <p>Quantas pessoas clicaram em “entrar em contato” e caíram no WhatsApp de cada corretor da equipe, <%= gestor.empreendimento_id ? 'só neste empreendimento' : 'somando todos os empreendimentos' %>.</p>
       </div>
     </div>
 
