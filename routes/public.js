@@ -329,12 +329,21 @@ function vistoNoSite(req) {
 
 function foneBonito(d) { return String(d || '').replace(/^55(\d{2})(\d{4,5})(\d{4})$/, '($1) $2-$3'); }
 
+// Mensagem de chegada própria de um empreendimento (quem atende é uma pessoa só e já sabe do que se trata).
+const CHEGADA = {
+  'gama-879': {
+    ola: 'Olá, Rodrigo! 👋 Vim pela página do *Gama 879* no site da Auxiliadora Predial.',
+    pedido: 'Tenho interesse nos apartamentos prontos no Rio Branco e gostaria de receber valores, plantas e as unidades disponíveis. 🏡',
+  },
+};
+
 function mensagem(req, emp, lead) {
   const msg = String(req.query.msg || '').slice(0, 700);
   // Padrão do formulário: o corretor já recebe tudo organizado e com protocolo.
   if (lead && lead.telefone) {
     const portal = emp && emp.id === PORTAL_ID;
-    const l = ['Olá! Vim pelo site da Auxiliadora Predial.', ''];
+    const ch = emp && CHEGADA[emp.slug];
+    const l = [ch ? ch.ola : 'Olá! Vim pelo site da Auxiliadora Predial.', ''];
     l.push('*Nome:* ' + lead.nome);
     l.push('*WhatsApp:* ' + foneBonito(lead.telefone));
     if (!portal && emp) l.push('*Empreendimento:* ' + emp.nome);
@@ -347,6 +356,8 @@ function mensagem(req, emp, lead) {
   }
   if (msg) return msg;
   if (emp && emp.id === PORTAL_ID) return 'Olá! Vim pelo site de lançamentos da Auxiliadora Predial e quero ajuda para encontrar um imóvel.';
+  const ch = emp && CHEGADA[emp.slug];
+  if (ch) return `${ch.ola}\n\n${ch.pedido}`;
   return `Olá! Tenho interesse no empreendimento ${emp ? emp.nome : 'anunciado'}. Pode me passar mais informações?`;
 }
 
